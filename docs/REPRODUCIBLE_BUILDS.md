@@ -48,3 +48,10 @@ cannot name its own hash), and the hash is in the release's tag.
 
 | Commit | Build | Where and how | SHA-256 |
 |---|---|---|---|
+| faa0492 (0.5.0) | 1 | host A, Podman, fresh clone, 8 jobs, fresh crate download, 2 min 53 s | `eed579691de0e67531ca5c884c53b40ee4f340a47b18c1054716d7aa104a3e61` |
+| faa0492 (0.5.0) | 2 | host B (another machine, 8 cores), Docker 29.5.3, fresh clone from a git bundle, 3 jobs, fresh crate download, 3 min 25 s | the same |
+
+The builds of 0.5.0 ran on 2026-12-23 on two machines that share nothing but the commit and the
+image digest. The binary names its commit and its source, and holds no host path and no registry
+path. Running, its posture names this hash, and `verify-posture --binary` and the OAA verifier's
+`attestation --binary` both confirm it; `scripts/walkthrough.sh` passes with it.
