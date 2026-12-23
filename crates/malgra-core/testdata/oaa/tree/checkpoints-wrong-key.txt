@@ -1,0 +1,6 @@
+gateway.example/gw-test-1
+13
+XmyUwTpMVIB/xLx2UkDxoqpEYxapfBPOU0q9MLefCj4=
+
+— gateway.example/gw-test-1 VomdNKTefgzhb5pezFGjJ16L0bC0N2wcB7yMPvCN2xiVhB7xBgbwwj3iuy+e8WBrQCc3Pk5qEP0h1+QhC+PPuu31xww=
+— w1.example/witness sHdRgwAAAABpVbwMMZ7x9g49eNtiRuifP9Q6d1NaHp1TpopYx20XXI28vqHGqXjyE/LintMuaSsahLUzCCpwJgZRhf/wTW+shsYnAg==

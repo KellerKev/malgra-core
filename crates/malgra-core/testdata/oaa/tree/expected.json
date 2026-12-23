@@ -1,0 +1,220 @@
+{
+  "description": "The ledger as a Merkle tree (specs/16, OAA 1.3): checkpoints, cosignatures, proofs. Test-only keys; never edit these files.",
+  "instance_pubkey": "6327147ae935c36458cc03fbf9602f98517168024afeb3a7a0e89fb904c013fe",
+  "second_instance_pubkey": "2016238fb63ab4f633661af96e92b0451442edfbc2d270c3601b1a7514322d59",
+  "log": "gateway.example/gw-test-1",
+  "log_after_restore": "gateway.example/gw-test-1-r1",
+  "log_vkey": "gateway.example/gw-test-1+7cf4d325+AWMnFHrpNcNkWMwD+/lgL5hRcWgCSv6zp6Don7kEwBP+",
+  "witnesses": {
+    "w1.example/witness": "1fd8aebcb691826ec0ebba74bc258e0c271cd64c2663f4ee8aa308241ed4211e",
+    "w2.example/witness": "6ab7f5f213051de3d90fde4cb5b0028cfbbb747490931a92e73be7704139eb6f"
+  },
+  "witness_vkeys": {
+    "w1.example/witness": "w1.example/witness+b0775183+BB/Yrry2kYJuwOu6dLwljgwnHNZMJmP07oqjCCQe1CEe",
+    "w2.example/witness": "w2.example/witness+48b7b2c4+BGq39fITBR3j2Q/eTLWwAoz7u3R0kJMakuc753BBOetv"
+  },
+  "untrusted_witness": {
+    "w3.example/witness": "6f249cf3964411fa146b6dc6a3b0793154766959609292d535bbf1ef4a062d37"
+  },
+  "known_answers": {
+    "source": "RFC 6962 tree hashes of the Certificate Transparency reference test leaves, and the example of c2sp.org/signed-note",
+    "leaves_hex": [
+      "",
+      "00",
+      "10",
+      "2021",
+      "3031",
+      "40414243",
+      "5051525354555657",
+      "606162636465666768696a6b6c6d6e6f"
+    ],
+    "roots": [
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "fac54203e7cc696cf0dfcb42c92a1d9dbaf70ad9e621f4bd8d98662f00e3c125",
+      "aeb6bcfe274b70a14fb067a5e5578264db0fa9b51af5e0ba159158f329e06e77",
+      "d37ee418976dd95753c1c73862b9398fa2a2cf9b4ff0fdfe8b30cd95209614b7",
+      "4e3bbb1f7b478dcfe71fb631631519a3bca12c9aefca1612bfce4c13a86264d4",
+      "76e67dadbcdf1e10e1b74ddc608abd2f98dfb16fbce75277b5232a127f2087ef",
+      "ddb89be403809e325750d3d263cd78929c2942b7942a34b77e122c9594a74c8c",
+      "5dc9da79a70659a9ad559cb701ded9a2ab9d823aad2f4960cfe370eff4604328"
+    ],
+    "note_vkey": "example.com/foo+530d903a+AekyeRrm56hApGFkyQR4ZCbV54Id2LKaANYcrnKv3U2k",
+    "note": "This is an example message.\n\n— example.com/foo Uw2QOkn8srV1yJGh2VYRlL1Tnagv1YEq6TfXppzi2ONncAlTgK7Ztg1ERYNZXsYjOBH3mFXmRKuwHjG1Yu72IneyaQM=\n"
+  },
+  "tree": {
+    "ledger.jsonl": {
+      "size": 13,
+      "root": "5e6c94c13a4c54807fc4bc765240f1a2aa446316a97c13ce534abd30b79f0a3e"
+    }
+  },
+  "audit": {
+    "ledger.jsonl + checkpoints.txt": {
+      "ok": true,
+      "checked": 3,
+      "need": 2,
+      "latest": [
+        13,
+        1767226350
+      ]
+    },
+    "ledger.jsonl + checkpoint-8.txt": {
+      "ok": false,
+      "checked": 1,
+      "need": 2,
+      "problem": "cosigned by 2"
+    },
+    "rewritten.jsonl + checkpoints.txt": {
+      "ok": false,
+      "checked": 1,
+      "problems": 2,
+      "problem": "another root"
+    },
+    "truncated.jsonl + checkpoints.txt": {
+      "ok": false,
+      "checked": 2,
+      "problems": 1,
+      "problem": "cut short"
+    },
+    "ledger.jsonl + checkpoints-split.txt": {
+      "ok": false,
+      "problem": "split view"
+    },
+    "ledger.jsonl + checkpoints-early.txt": {
+      "ok": false,
+      "problem": "later than the time"
+    },
+    "ledger.jsonl + checkpoints-wrong-key.txt": {
+      "ok": false,
+      "problem": "not signed with the instance key"
+    },
+    "ledger.jsonl + checkpoints-bad-cosignature.txt": {
+      "ok": false,
+      "problem": "is invalid"
+    },
+    "ledger.jsonl + checkpoints-untrusted.txt": {
+      "ok": false,
+      "checked": 1,
+      "need": 1,
+      "problem": "cosigned by 1 trusted"
+    },
+    "pruned.jsonl + pruned-checkpoints.txt": {
+      "ok": true,
+      "checked": 2,
+      "before_retained": 1,
+      "need": 2
+    },
+    "pruned-no-peaks.jsonl + pruned-checkpoints.txt": {
+      "ok": false,
+      "problem": "without their tree hashes"
+    },
+    "pruned-wrong-peaks.jsonl + pruned-checkpoints.txt": {
+      "ok": false,
+      "problem": "another root"
+    },
+    "restored.jsonl + restored-checkpoints.txt": {
+      "ok": false,
+      "problem": "say which log"
+    },
+    "restored.jsonl + restored-checkpoints.txt, the log before the restore": {
+      "log": "gateway.example/gw-test-1",
+      "ok": true,
+      "checked": 1,
+      "lost_in_restore": 1
+    },
+    "restored.jsonl + restored-checkpoints.txt, the log after it": {
+      "log": "gateway.example/gw-test-1-r1",
+      "ok": true,
+      "checked": 1,
+      "lost_in_restore": 0
+    },
+    "restored.jsonl + restored-checkpoints-late.txt": {
+      "ok": false,
+      "checked": 0,
+      "problem": "another root"
+    },
+    "restored.jsonl + restored-checkpoints-uncosigned.txt": {
+      "ok": false,
+      "checked": 0,
+      "problem": "another root"
+    },
+    "rotated.jsonl + rotated-checkpoints.txt": {
+      "ok": true,
+      "checked": 2
+    },
+    "rotated.jsonl + rotated-checkpoints-retired-key.txt": {
+      "ok": true,
+      "checked": 2,
+      "note": "prove nothing"
+    },
+    "rotated.jsonl + rotated-checkpoints-old-key.txt": {
+      "ok": false,
+      "problem": "not signed with the instance key"
+    }
+  },
+  "receipt": "v1.eyJhZ2VudCI6ImNvZGVyIiwiY29uZmlnX2hhc2giOiI1ZDQxNDAyYWJjNGIyYTc2Yjk3MTlkOTExMDE3YzU5MmFlN2YwYzFlOGQ2YzhlNGYxYjJhM2M0ZDVlNmY3YThiIiwiaW5zdGFuY2UiOiJndy10ZXN0LTEiLCJsZWRnZXJfaGFzaCI6IjNlNDcxNGRjMzMxYTBiYzM1MzhjOWJkMDFlYTMyMjBiMDI2NGU4N2YzOGNkN2E0ZTIzM2Y4ZDZmYTEzYjM3NTAiLCJsZWRnZXJfc2VxIjo3LCJwaWkiOiJub25lIiwicG9saWN5IjoiYWxsb3ciLCJyZWNvcmRzIjoxLCJyZXEiOiJhMDAwMDAwMDAwMDAwMDA3Iiwicm91dGUiOiJmcm9udGllciIsInNhbmRib3giOiJub25lIiwidGVuYW50IjoiQSIsInRzIjoxNzY3MjI2MDIwLCJ2ZXIiOiIxLjgwLjAifQ.f178d27482b62705ab8a477e53b6d0864fb308cd5bfe8be5c22e944d592a51f570b1879a1aa17179d41aef47a1405b7022b4ef5887370ac4e2dad8e6f3419f07",
+  "inclusion": {
+    "inclusion-7-of-13.json + checkpoint-13.txt": {
+      "ok": true,
+      "seq": 7,
+      "receipt": true
+    },
+    "inclusion-0-of-8.json + checkpoint-8.txt": {
+      "ok": true,
+      "seq": 0
+    },
+    "inclusion-7-of-13.json + checkpoint-8.txt": {
+      "ok": false,
+      "error": "tree of 13 records"
+    },
+    "inclusion-other-record.json + checkpoint-13.txt": {
+      "ok": false,
+      "error": "inclusion proof invalid"
+    },
+    "pruned-inclusion-3.json + pruned-checkpoint-latest.txt": {
+      "ok": true,
+      "seq": 3
+    }
+  },
+  "checkpoint": {
+    "rotated-checkpoint-old.txt": {
+      "rotations": "rotated-instance-keys.json",
+      "ok": true,
+      "size": 5
+    },
+    "rotated-checkpoint-new.txt": {
+      "rotations": "rotated-instance-keys.json",
+      "ok": true,
+      "size": 10
+    },
+    "rotated-checkpoints-old-key.txt": {
+      "rotations": "rotated-instance-keys.json",
+      "ok": false,
+      "error": "not signed with the instance key in force"
+    },
+    "rotated-checkpoint-new.txt, pinned the second key": {
+      "pin": "second",
+      "rotations": "rotated-instance-keys.json",
+      "ok": true,
+      "size": 10
+    },
+    "rotated-checkpoint-old.txt, pinned the second key": {
+      "pin": "second",
+      "rotations": "rotated-instance-keys.json",
+      "ok": false,
+      "error": "before the pinned key"
+    }
+  },
+  "consistency": {
+    "consistency-8-13.json: checkpoint-8.txt -> checkpoint-13.txt": {
+      "ok": true
+    },
+    "consistency-short.json: checkpoint-8.txt -> checkpoint-13.txt": {
+      "ok": false,
+      "error": "consistency proof invalid"
+    },
+    "pruned-consistency.json: pruned-checkpoint-18.txt -> pruned-checkpoint-latest.txt": {
+      "ok": true
+    }
+  }
+}

@@ -1,0 +1,5 @@
+target/
+dist/
+*.local.toml
+malgra-core.toml
+.DS_Store

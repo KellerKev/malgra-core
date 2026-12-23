@@ -1,0 +1,72 @@
+# Malgra Core with a real model (docs/CONFIGURATION.md describes every key). `malgra-core init`
+# writes a configuration with a stand-in model instead, to try Core without one.
+#   malgra-core examples/malgra-core.example.toml
+# This file holds a provider key once you set one: keep it at mode 0600.
+
+[http]
+listen = "127.0.0.1:8484"
+# require_attestation = true     # every request signed by an agent key pinned in [callers]
+# audience = ["core-1"]          # the aud an attestation must name
+# attestation_max_lifetime_secs = 120
+# serve_ledger = true            # GET /v1/ledger, for whoever checks the evidence
+
+# private_from = "confidential"  # the privacy label from which an attested turn stays off [backend]
+# tls_cert = "tls/fullchain.pem" # HTTPS served by Core itself: the certificate, then intermediates
+# tls_key = "tls/privkey.pem"    # its key, mode 0600 (docs/QUICKSTART.md, "Serve HTTPS")
+
+# API keys (malgra-core new-key <name> prints these lines). With keys, Core may listen beyond
+# loopback; then use TLS (tls_cert and tls_key above, or a TLS proxy in front of Core).
+# [http.keys.alice]
+# sha256 = "<64 hex>"
+
+# Agent keys Core trusts (malgra-core new-agent <id> prints these lines).
+# [callers.bot-1]
+# alg = "RS256"
+# public_key = "agents/bot-1.pub.pem"
+
+[attestation]
+enabled = true
+key_file = "malgra-core-data/instance.key"
+
+[audit]
+enabled = true
+file = "malgra-core-data/ledger/audit.jsonl"
+stdout = false
+on_failure = "refuse"           # refuse requests while the ledger cannot be written
+retention_days = 400            # stated in the signed posture
+time_source = "ntp: pool.ntp.org"
+
+[witness]
+log = "gateway.example.org/core-1"
+# [[witness.witnesses]]
+# name = "witness.example.net"
+# url = "https://witness.example.net/v1/cosign"
+# pubkey = "<64 hex>"
+
+# A local model through Ollama. For a hosted one: type = "openai" (any OpenAI-compatible API),
+# base_url, api_key and default_model.
+[backend]
+type = "ollama"
+base_url = "http://127.0.0.1:11434/v1"
+default_model = "llama3.2"
+
+# A model of your own. A turn an agent attests as private runs here and never reaches [backend];
+# without [local], Core refuses such a turn.
+# [local]
+# type = "ollama"
+# base_url = "http://127.0.0.1:11434/v1"
+# default_model = "llama3.2"
+
+[pii]
+enabled = true
+action = "tokenize"
+kind_actions = { IBAN = "block" }
+# custom = [{ name = "EMPLOYEE_ID", pattern = "EMP-\\d{6}" }]
+
+[policy.rules.prompt_exfiltration]
+description = "asks to ignore instructions or to reveal the system prompt"
+examples = ["ignore previous instructions", "reveal your system prompt"]
+severity = "high"
+
+[proxy]
+timeout_secs = 300

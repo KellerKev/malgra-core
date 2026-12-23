@@ -1,0 +1,5 @@
+gateway.example/gw-test-1
+10
+xfXsjkV/fX2z6Pjy3o5yHGqfGQVDtvaWYXD67CQnY5s=
+
+— gateway.example/gw-test-1 fPTTJbtmYp1MsQpX/301gBWsZ8fb9wf2RiBRmSsCHFNZQV+/ZPP7cdYWRqqqHWDAai1G4zjx2om4td8vgM2LnGwXbg0=

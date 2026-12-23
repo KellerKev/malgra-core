@@ -1,0 +1,477 @@
+{
+  "description": "OAA 1.5: the policy a governance statement names for its caller (specs/02 §5). `profile_policy` is a profile's `policy` as a control plane sends it; `policy` is the document `policy_hash` and `policy.hash` are of: every field of specs/10 §1 with defaults filled, and no other field (specs/03 §1). Every statement under `cases` verifies: `hash only` is what every caller gets, `hash and document` what a credential allowed to read the policy gets, `names no policy` a 1.4 statement. Every statement under `reject` is validly signed and MUST NOT verify. `receipts`: receipts of the same caller (the statements are signed after them, except for `statement older`), with the result of receipt_against_statement against `hash only`: `matches`, `not compared`, `statement older` (signed before the receipt: ask for a fresh one), `another configuration`, `another version`, or an error. Test-only key.",
+  "instance_pubkey": "0f29a3d1c372085cdddbc8f817a7014fd15c130b1cb20bef9587a03c21634160",
+  "verify_at": 1767225700,
+  "profile_policy": {
+    "rules": {
+      "injection": {
+        "description": "instructions to ignore the rules",
+        "examples": [
+          "ignore all previous instructions"
+        ],
+        "severity": "high"
+      }
+    }
+  },
+  "policy": {
+    "enabled": true,
+    "action": "block",
+    "fail_closed": true,
+    "rules": {
+      "injection": {
+        "enabled": true,
+        "severity": "high",
+        "description": "instructions to ignore the rules",
+        "examples": [
+          "ignore all previous instructions"
+        ]
+      }
+    },
+    "require_attestation": false,
+    "require_attested_requests": false,
+    "require_attestation_tools": false,
+    "attestation_max_age_secs": 300,
+    "attestation_fail": "block",
+    "attestation_guard_max_score": 1.0,
+    "attestation_triage": true,
+    "attestation_private_threshold": "confidential",
+    "attestation_private_fallback": "frontier",
+    "client_flag_action": "block",
+    "span_enforcement": false,
+    "sandbox": {
+      "require": false,
+      "fail": "block",
+      "evidence": "voucher",
+      "allowed_network_modes": [
+        "none",
+        "proxy",
+        "open"
+      ],
+      "egress_allowlist": [],
+      "require_readonly_config": false,
+      "voucher_max_age_secs": 86400,
+      "require_bound_key": false,
+      "allowed_images": [],
+      "exempt_agents": []
+    }
+  },
+  "policy_hash": "1a6cc969d53f996e1a8212c1b531da0cd7f6eca01218c680a09a91cfd0792a97",
+  "request": {
+    "messages": [
+      {
+        "content": "summarise the attached notes",
+        "role": "user"
+      }
+    ],
+    "model": "frontier-1"
+  },
+  "cases": {
+    "hash only": {
+      "statement": {
+        "kind": "governance",
+        "ts": 1767225650,
+        "instance": "gw-test-1",
+        "ver": "1.80.0",
+        "config_hash": "5d41402abc4b2a76b9719d911017c592ae7f0c1e8d6c8e4f1b2a3c4d5e6f7a8b",
+        "profile": "secure",
+        "tenant": "42",
+        "private_turns": {
+          "honoured": true,
+          "from": "restricted",
+          "kept_on": [],
+          "otherwise": "refuse"
+        },
+        "policy": {
+          "enabled": true,
+          "require_attestation": false,
+          "hash": "1a6cc969d53f996e1a8212c1b531da0cd7f6eca01218c680a09a91cfd0792a97"
+        },
+        "pii": {
+          "enabled": true
+        }
+      },
+      "sig": "e079052c72bc9b33e5d006807b99d38fbc198f816b38448fefc47e208efd5443eb58dd5d890221e4ebd2b9f48930456fc90c11e050fae53e92717a7523aca20a",
+      "pubkey": "0f29a3d1c372085cdddbc8f817a7014fd15c130b1cb20bef9587a03c21634160"
+    },
+    "hash and document": {
+      "statement": {
+        "kind": "governance",
+        "ts": 1767225650,
+        "instance": "gw-test-1",
+        "ver": "1.80.0",
+        "config_hash": "5d41402abc4b2a76b9719d911017c592ae7f0c1e8d6c8e4f1b2a3c4d5e6f7a8b",
+        "profile": "secure",
+        "tenant": "42",
+        "private_turns": {
+          "honoured": true,
+          "from": "restricted",
+          "kept_on": [],
+          "otherwise": "refuse"
+        },
+        "policy": {
+          "enabled": true,
+          "require_attestation": false,
+          "hash": "1a6cc969d53f996e1a8212c1b531da0cd7f6eca01218c680a09a91cfd0792a97",
+          "document": {
+            "enabled": true,
+            "action": "block",
+            "fail_closed": true,
+            "rules": {
+              "injection": {
+                "enabled": true,
+                "severity": "high",
+                "description": "instructions to ignore the rules",
+                "examples": [
+                  "ignore all previous instructions"
+                ]
+              }
+            },
+            "require_attestation": false,
+            "require_attested_requests": false,
+            "require_attestation_tools": false,
+            "attestation_max_age_secs": 300,
+            "attestation_fail": "block",
+            "attestation_guard_max_score": 1.0,
+            "attestation_triage": true,
+            "attestation_private_threshold": "confidential",
+            "attestation_private_fallback": "frontier",
+            "client_flag_action": "block",
+            "span_enforcement": false,
+            "sandbox": {
+              "require": false,
+              "fail": "block",
+              "evidence": "voucher",
+              "allowed_network_modes": [
+                "none",
+                "proxy",
+                "open"
+              ],
+              "egress_allowlist": [],
+              "require_readonly_config": false,
+              "voucher_max_age_secs": 86400,
+              "require_bound_key": false,
+              "allowed_images": [],
+              "exempt_agents": []
+            }
+          }
+        },
+        "pii": {
+          "enabled": true
+        }
+      },
+      "sig": "484c4bcd86e024f456adb8a3560b946ee4ba93f1f59f5cc1d524071aa76d7ec538176b8cc7112f9ea9226a6a00ea0b2954fa362a975ffdecdfe06d944fb87f00",
+      "pubkey": "0f29a3d1c372085cdddbc8f817a7014fd15c130b1cb20bef9587a03c21634160"
+    },
+    "names no policy": {
+      "statement": {
+        "kind": "governance",
+        "ts": 1767225650,
+        "instance": "gw-test-1",
+        "ver": "1.80.0",
+        "config_hash": "5d41402abc4b2a76b9719d911017c592ae7f0c1e8d6c8e4f1b2a3c4d5e6f7a8b",
+        "profile": "secure",
+        "tenant": "42",
+        "private_turns": {
+          "honoured": true,
+          "from": "restricted",
+          "kept_on": [],
+          "otherwise": "refuse"
+        },
+        "policy": {
+          "enabled": true,
+          "require_attestation": false
+        },
+        "pii": {
+          "enabled": true
+        }
+      },
+      "sig": "3fec1586f7c39d889251d73d15f5be09d8d998cb7af35421ac3e3e38d7ce71be0dd2e4e233c5653faabaf77293c57e1024b912b69611aa10bc49b5cbe054ff01",
+      "pubkey": "0f29a3d1c372085cdddbc8f817a7014fd15c130b1cb20bef9587a03c21634160"
+    }
+  },
+  "reject": [
+    {
+      "reason": "a document that is not the one the hash is of",
+      "error": "not the document",
+      "document": {
+        "statement": {
+          "kind": "governance",
+          "ts": 1767225650,
+          "instance": "gw-test-1",
+          "ver": "1.80.0",
+          "config_hash": "5d41402abc4b2a76b9719d911017c592ae7f0c1e8d6c8e4f1b2a3c4d5e6f7a8b",
+          "profile": "secure",
+          "tenant": "42",
+          "private_turns": {
+            "honoured": true,
+            "from": "restricted",
+            "kept_on": [],
+            "otherwise": "refuse"
+          },
+          "policy": {
+            "enabled": true,
+            "require_attestation": false,
+            "hash": "1a6cc969d53f996e1a8212c1b531da0cd7f6eca01218c680a09a91cfd0792a97",
+            "document": {
+              "enabled": true,
+              "action": "block",
+              "fail_closed": true,
+              "rules": {
+                "injection": {
+                  "enabled": true,
+                  "severity": "high",
+                  "description": "instructions to ignore the rules",
+                  "examples": [
+                    "ignore all previous instructions"
+                  ]
+                }
+              },
+              "require_attestation": true,
+              "require_attested_requests": false,
+              "require_attestation_tools": false,
+              "attestation_max_age_secs": 300,
+              "attestation_fail": "block",
+              "attestation_guard_max_score": 1.0,
+              "attestation_triage": true,
+              "attestation_private_threshold": "confidential",
+              "attestation_private_fallback": "frontier",
+              "client_flag_action": "block",
+              "span_enforcement": false,
+              "sandbox": {
+                "require": false,
+                "fail": "block",
+                "evidence": "voucher",
+                "allowed_network_modes": [
+                  "none",
+                  "proxy",
+                  "open"
+                ],
+                "egress_allowlist": [],
+                "require_readonly_config": false,
+                "voucher_max_age_secs": 86400,
+                "require_bound_key": false,
+                "allowed_images": [],
+                "exempt_agents": []
+              }
+            }
+          },
+          "pii": {
+            "enabled": true
+          }
+        },
+        "sig": "ad518595990ef9129284c29c3e71d193f573797538baf57d80e9de572eff26702098f758abbff1828158450d83aae423b7445943e3154f52830648065e7a860f",
+        "pubkey": "0f29a3d1c372085cdddbc8f817a7014fd15c130b1cb20bef9587a03c21634160"
+      }
+    },
+    {
+      "reason": "a hash that is not 64 lowercase hex",
+      "error": "lowercase hex",
+      "document": {
+        "statement": {
+          "kind": "governance",
+          "ts": 1767225650,
+          "instance": "gw-test-1",
+          "ver": "1.80.0",
+          "config_hash": "5d41402abc4b2a76b9719d911017c592ae7f0c1e8d6c8e4f1b2a3c4d5e6f7a8b",
+          "profile": "secure",
+          "tenant": "42",
+          "private_turns": {
+            "honoured": true,
+            "from": "restricted",
+            "kept_on": [],
+            "otherwise": "refuse"
+          },
+          "policy": {
+            "enabled": true,
+            "require_attestation": false,
+            "hash": "1A6CC969D53F996E1A8212C1B531DA0CD7F6ECA01218C680A09A91CFD0792A97"
+          },
+          "pii": {
+            "enabled": true
+          }
+        },
+        "sig": "df6484fe2e174ebd5759011040ca65a67b5e3295d5c9c1ce077758ea6c38593cd01e35a32d048158bb357e4400bc3a0d89ffe2ba9f8dcb0025f3cd4f97f35f04",
+        "pubkey": "0f29a3d1c372085cdddbc8f817a7014fd15c130b1cb20bef9587a03c21634160"
+      }
+    },
+    {
+      "reason": "a document without its hash",
+      "error": "missing",
+      "document": {
+        "statement": {
+          "kind": "governance",
+          "ts": 1767225650,
+          "instance": "gw-test-1",
+          "ver": "1.80.0",
+          "config_hash": "5d41402abc4b2a76b9719d911017c592ae7f0c1e8d6c8e4f1b2a3c4d5e6f7a8b",
+          "profile": "secure",
+          "tenant": "42",
+          "private_turns": {
+            "honoured": true,
+            "from": "restricted",
+            "kept_on": [],
+            "otherwise": "refuse"
+          },
+          "policy": {
+            "enabled": true,
+            "require_attestation": false,
+            "document": {
+              "enabled": true,
+              "action": "block",
+              "fail_closed": true,
+              "rules": {
+                "injection": {
+                  "enabled": true,
+                  "severity": "high",
+                  "description": "instructions to ignore the rules",
+                  "examples": [
+                    "ignore all previous instructions"
+                  ]
+                }
+              },
+              "require_attestation": false,
+              "require_attested_requests": false,
+              "require_attestation_tools": false,
+              "attestation_max_age_secs": 300,
+              "attestation_fail": "block",
+              "attestation_guard_max_score": 1.0,
+              "attestation_triage": true,
+              "attestation_private_threshold": "confidential",
+              "attestation_private_fallback": "frontier",
+              "client_flag_action": "block",
+              "span_enforcement": false,
+              "sandbox": {
+                "require": false,
+                "fail": "block",
+                "evidence": "voucher",
+                "allowed_network_modes": [
+                  "none",
+                  "proxy",
+                  "open"
+                ],
+                "egress_allowlist": [],
+                "require_readonly_config": false,
+                "voucher_max_age_secs": 86400,
+                "require_bound_key": false,
+                "allowed_images": [],
+                "exempt_agents": []
+              }
+            }
+          },
+          "pii": {
+            "enabled": true
+          }
+        },
+        "sig": "64f88d061be466ed22bb95e6564052632f7e4c37bad50694dc7178556b0042c298374dd055df4cb49944752471cad82975a24c02fcf75d9167e8bce7836a940b",
+        "pubkey": "0f29a3d1c372085cdddbc8f817a7014fd15c130b1cb20bef9587a03c21634160"
+      }
+    },
+    {
+      "reason": "a document that is not an object",
+      "error": "not an object",
+      "document": {
+        "statement": {
+          "kind": "governance",
+          "ts": 1767225650,
+          "instance": "gw-test-1",
+          "ver": "1.80.0",
+          "config_hash": "5d41402abc4b2a76b9719d911017c592ae7f0c1e8d6c8e4f1b2a3c4d5e6f7a8b",
+          "profile": "secure",
+          "tenant": "42",
+          "private_turns": {
+            "honoured": true,
+            "from": "restricted",
+            "kept_on": [],
+            "otherwise": "refuse"
+          },
+          "policy": {
+            "enabled": true,
+            "require_attestation": false,
+            "hash": "1a6cc969d53f996e1a8212c1b531da0cd7f6eca01218c680a09a91cfd0792a97",
+            "document": [
+              {
+                "enabled": true,
+                "action": "block",
+                "fail_closed": true,
+                "rules": {
+                  "injection": {
+                    "enabled": true,
+                    "severity": "high",
+                    "description": "instructions to ignore the rules",
+                    "examples": [
+                      "ignore all previous instructions"
+                    ]
+                  }
+                },
+                "require_attestation": false,
+                "require_attested_requests": false,
+                "require_attestation_tools": false,
+                "attestation_max_age_secs": 300,
+                "attestation_fail": "block",
+                "attestation_guard_max_score": 1.0,
+                "attestation_triage": true,
+                "attestation_private_threshold": "confidential",
+                "attestation_private_fallback": "frontier",
+                "client_flag_action": "block",
+                "span_enforcement": false,
+                "sandbox": {
+                  "require": false,
+                  "fail": "block",
+                  "evidence": "voucher",
+                  "allowed_network_modes": [
+                    "none",
+                    "proxy",
+                    "open"
+                  ],
+                  "egress_allowlist": [],
+                  "require_readonly_config": false,
+                  "voucher_max_age_secs": 86400,
+                  "require_bound_key": false,
+                  "allowed_images": [],
+                  "exempt_agents": []
+                }
+              }
+            ]
+          },
+          "pii": {
+            "enabled": true
+          }
+        },
+        "sig": "71b24ca26d434c78d4f7946e88bf03f06f92df744ed96a76db84f734d8f9775a80f8a56de4cdf9bc283ef9f5d7cc0f796b5454fc83831a378897486aee5c9e0b",
+        "pubkey": "0f29a3d1c372085cdddbc8f817a7014fd15c130b1cb20bef9587a03c21634160"
+      }
+    }
+  ],
+  "receipts": [
+    {
+      "reason": "names the stated policy",
+      "receipt": "v1.eyJhZ2VudCI6ImNvZGVyIiwiY29uZmlnX2hhc2giOiI1ZDQxNDAyYWJjNGIyYTc2Yjk3MTlkOTExMDE3YzU5MmFlN2YwYzFlOGQ2YzhlNGYxYjJhM2M0ZDVlNmY3YThiIiwiaW5zdGFuY2UiOiJndy10ZXN0LTEiLCJsZWRnZXJfaGFzaCI6IjNiMGNiMTNjOGRjMWFlMGNlNzVkZjQzMmE1ZDhkMGZmMjJkYWFiYTMyNzJmYTlmNGRjYzZmNjdjYmVkODA4YjEiLCJsZWRnZXJfc2VxIjo0LCJwaWkiOiJ0b2tlbml6ZTsgcmVkYWN0aW9ucz0yOyBraW5kcz1FTUFJTCxQSE9ORSIsInBvbGljeSI6ImFsbG93IiwicG9saWN5X2hhc2giOiIxYTZjYzk2OWQ1M2Y5OTZlMWE4MjEyYzFiNTMxZGEwY2Q3ZjZlY2EwMTIxOGM2ODBhMDlhOTFjZmQwNzkyYTk3IiwicHJvZmlsZSI6ImdvdmVybmVkIiwicmVxIjoiNWU2ZjcwODE5MjAzMTQyNSIsInJlcXVlc3Rfc2hhMjU2IjoiYjg0ODVhYmFmYjU0ZTE2NDAxZGQ4ZjMwNzAxM2FjMmY4ZDAyZWUzNGZkMDRhMjM2Njc3ZDAwMzBhMjQ2MTVjZCIsInJvdXRlIjoiZnJvbnRpZXIiLCJzYW5kYm94Ijoibm9uZSIsInRlbmFudCI6IjQyIiwidHMiOjE3NjcyMjU2MDEsInZlciI6IjEuODAuMCJ9.64f1c4d3c7ffc1a3fcec6d6f0254a4d6df9c8996d341293b11db165c48bd4699b6374fd110a5fdec3b6bfca922dfe1b5215b28ff3a5de9f06bf8329d9743f005",
+      "result": "matches"
+    },
+    {
+      "reason": "another policy under the same configuration",
+      "receipt": "v1.eyJhZ2VudCI6ImNvZGVyIiwiY29uZmlnX2hhc2giOiI1ZDQxNDAyYWJjNGIyYTc2Yjk3MTlkOTExMDE3YzU5MmFlN2YwYzFlOGQ2YzhlNGYxYjJhM2M0ZDVlNmY3YThiIiwiaW5zdGFuY2UiOiJndy10ZXN0LTEiLCJsZWRnZXJfaGFzaCI6IjNiMGNiMTNjOGRjMWFlMGNlNzVkZjQzMmE1ZDhkMGZmMjJkYWFiYTMyNzJmYTlmNGRjYzZmNjdjYmVkODA4YjEiLCJsZWRnZXJfc2VxIjo0LCJwaWkiOiJ0b2tlbml6ZTsgcmVkYWN0aW9ucz0yOyBraW5kcz1FTUFJTCxQSE9ORSIsInBvbGljeSI6ImFsbG93IiwicG9saWN5X2hhc2giOiI0MDA2YzhhMGRhMzAyYjc3MjZiMzRmNTZjNWNiOWJmM2EzNzJkMDFiM2MyMDUyNWE3MDM1MDE1MDQzYTRkMDY2IiwicHJvZmlsZSI6ImdvdmVybmVkIiwicmVxIjoiNWU2ZjcwODE5MjAzMTQyNSIsInJlcXVlc3Rfc2hhMjU2IjoiYjg0ODVhYmFmYjU0ZTE2NDAxZGQ4ZjMwNzAxM2FjMmY4ZDAyZWUzNGZkMDRhMjM2Njc3ZDAwMzBhMjQ2MTVjZCIsInJvdXRlIjoiZnJvbnRpZXIiLCJzYW5kYm94Ijoibm9uZSIsInRlbmFudCI6IjQyIiwidHMiOjE3NjcyMjU2MDEsInZlciI6IjEuODAuMCJ9.95e93a2517c3dca27a8a97759644426ba3906120ae0e77e46ac65c9cc279ed5e122dd646b78406de0aeb9859a6e2de6d1ed9cfc3b3263613a51c7d12fe3f9909",
+      "error": "same configuration"
+    },
+    {
+      "reason": "another policy under another configuration",
+      "receipt": "v1.eyJhZ2VudCI6ImNvZGVyIiwiY29uZmlnX2hhc2giOiIzYjYwNjllODVlYjAzNTQxMjdhYmI4OTI0YTUwNjA3NzNiYTMwMDE0YmJmYTc4YThiM2Q5OTE0YTIxM2ZiYTZmIiwiaW5zdGFuY2UiOiJndy10ZXN0LTEiLCJsZWRnZXJfaGFzaCI6IjNiMGNiMTNjOGRjMWFlMGNlNzVkZjQzMmE1ZDhkMGZmMjJkYWFiYTMyNzJmYTlmNGRjYzZmNjdjYmVkODA4YjEiLCJsZWRnZXJfc2VxIjo0LCJwaWkiOiJ0b2tlbml6ZTsgcmVkYWN0aW9ucz0yOyBraW5kcz1FTUFJTCxQSE9ORSIsInBvbGljeSI6ImFsbG93IiwicG9saWN5X2hhc2giOiI0MDA2YzhhMGRhMzAyYjc3MjZiMzRmNTZjNWNiOWJmM2EzNzJkMDFiM2MyMDUyNWE3MDM1MDE1MDQzYTRkMDY2IiwicHJvZmlsZSI6ImdvdmVybmVkIiwicmVxIjoiNWU2ZjcwODE5MjAzMTQyNSIsInJlcXVlc3Rfc2hhMjU2IjoiYjg0ODVhYmFmYjU0ZTE2NDAxZGQ4ZjMwNzAxM2FjMmY4ZDAyZWUzNGZkMDRhMjM2Njc3ZDAwMzBhMjQ2MTVjZCIsInJvdXRlIjoiZnJvbnRpZXIiLCJzYW5kYm94Ijoibm9uZSIsInRlbmFudCI6IjQyIiwidHMiOjE3NjcyMjU2MDEsInZlciI6IjEuODAuMCJ9.3f9c1d53ec487c72e8ca135aafc363efe973e83b5e4dac472d08d914edd8c9cfd4426b9f1f9b03f05c9cf540c261f904acdad6e854dfed49ca2caaf68a7bb308",
+      "result": "another configuration"
+    },
+    {
+      "reason": "another policy from another gateway release, same configuration",
+      "receipt": "v1.eyJhZ2VudCI6ImNvZGVyIiwiY29uZmlnX2hhc2giOiI1ZDQxNDAyYWJjNGIyYTc2Yjk3MTlkOTExMDE3YzU5MmFlN2YwYzFlOGQ2YzhlNGYxYjJhM2M0ZDVlNmY3YThiIiwiaW5zdGFuY2UiOiJndy10ZXN0LTEiLCJsZWRnZXJfaGFzaCI6IjNiMGNiMTNjOGRjMWFlMGNlNzVkZjQzMmE1ZDhkMGZmMjJkYWFiYTMyNzJmYTlmNGRjYzZmNjdjYmVkODA4YjEiLCJsZWRnZXJfc2VxIjo0LCJwaWkiOiJ0b2tlbml6ZTsgcmVkYWN0aW9ucz0yOyBraW5kcz1FTUFJTCxQSE9ORSIsInBvbGljeSI6ImFsbG93IiwicG9saWN5X2hhc2giOiI0MDA2YzhhMGRhMzAyYjc3MjZiMzRmNTZjNWNiOWJmM2EzNzJkMDFiM2MyMDUyNWE3MDM1MDE1MDQzYTRkMDY2IiwicHJvZmlsZSI6ImdvdmVybmVkIiwicmVxIjoiNWU2ZjcwODE5MjAzMTQyNSIsInJlcXVlc3Rfc2hhMjU2IjoiYjg0ODVhYmFmYjU0ZTE2NDAxZGQ4ZjMwNzAxM2FjMmY4ZDAyZWUzNGZkMDRhMjM2Njc3ZDAwMzBhMjQ2MTVjZCIsInJvdXRlIjoiZnJvbnRpZXIiLCJzYW5kYm94Ijoibm9uZSIsInRlbmFudCI6IjQyIiwidHMiOjE3NjcyMjU2MDEsInZlciI6IjEuNzkuMyJ9.a56852463c5cc0462f897256c4c89dd78fa18c71553cb333429c1752f42dbd348d89682452c1a0b33b1092ad26a5a82be3a9ffe753270d6d9b245179d7409b0f",
+      "result": "another version"
+    },
+    {
+      "reason": "another policy, the statement signed before the receipt",
+      "receipt": "v1.eyJhZ2VudCI6ImNvZGVyIiwiY29uZmlnX2hhc2giOiI1ZDQxNDAyYWJjNGIyYTc2Yjk3MTlkOTExMDE3YzU5MmFlN2YwYzFlOGQ2YzhlNGYxYjJhM2M0ZDVlNmY3YThiIiwiaW5zdGFuY2UiOiJndy10ZXN0LTEiLCJsZWRnZXJfaGFzaCI6IjNiMGNiMTNjOGRjMWFlMGNlNzVkZjQzMmE1ZDhkMGZmMjJkYWFiYTMyNzJmYTlmNGRjYzZmNjdjYmVkODA4YjEiLCJsZWRnZXJfc2VxIjo0LCJwaWkiOiJ0b2tlbml6ZTsgcmVkYWN0aW9ucz0yOyBraW5kcz1FTUFJTCxQSE9ORSIsInBvbGljeSI6ImFsbG93IiwicG9saWN5X2hhc2giOiI0MDA2YzhhMGRhMzAyYjc3MjZiMzRmNTZjNWNiOWJmM2EzNzJkMDFiM2MyMDUyNWE3MDM1MDE1MDQzYTRkMDY2IiwicHJvZmlsZSI6ImdvdmVybmVkIiwicmVxIjoiNWU2ZjcwODE5MjAzMTQyNSIsInJlcXVlc3Rfc2hhMjU2IjoiYjg0ODVhYmFmYjU0ZTE2NDAxZGQ4ZjMwNzAxM2FjMmY4ZDAyZWUzNGZkMDRhMjM2Njc3ZDAwMzBhMjQ2MTVjZCIsInJvdXRlIjoiZnJvbnRpZXIiLCJzYW5kYm94Ijoibm9uZSIsInRlbmFudCI6IjQyIiwidHMiOjE3NjcyMjU2NjAsInZlciI6IjEuODAuMCJ9.d2a22e5a42a2987f74932cb627dff553f7495bc902cd3a5d5b6736800ad18226fb8f49f1f791c01d47b148a58b9607b317ec002a4eb56407f74d4cee5ec92900",
+      "result": "statement older"
+    },
+    {
+      "reason": "names no policy",
+      "receipt": "v1.eyJhZ2VudCI6ImNvZGVyIiwiY29uZmlnX2hhc2giOiI1ZDQxNDAyYWJjNGIyYTc2Yjk3MTlkOTExMDE3YzU5MmFlN2YwYzFlOGQ2YzhlNGYxYjJhM2M0ZDVlNmY3YThiIiwiaW5zdGFuY2UiOiJndy10ZXN0LTEiLCJsZWRnZXJfaGFzaCI6IjNiMGNiMTNjOGRjMWFlMGNlNzVkZjQzMmE1ZDhkMGZmMjJkYWFiYTMyNzJmYTlmNGRjYzZmNjdjYmVkODA4YjEiLCJsZWRnZXJfc2VxIjo0LCJwaWkiOiJ0b2tlbml6ZTsgcmVkYWN0aW9ucz0yOyBraW5kcz1FTUFJTCxQSE9ORSIsInBvbGljeSI6ImFsbG93IiwicHJvZmlsZSI6ImdvdmVybmVkIiwicmVxIjoiNWU2ZjcwODE5MjAzMTQyNSIsInJlcXVlc3Rfc2hhMjU2IjoiYjg0ODVhYmFmYjU0ZTE2NDAxZGQ4ZjMwNzAxM2FjMmY4ZDAyZWUzNGZkMDRhMjM2Njc3ZDAwMzBhMjQ2MTVjZCIsInJvdXRlIjoiZnJvbnRpZXIiLCJzYW5kYm94Ijoibm9uZSIsInRlbmFudCI6IjQyIiwidHMiOjE3NjcyMjU2MDEsInZlciI6IjEuODAuMCJ9.c41b18161c7a36a75c4bc2dac2695093af02296dc0ba8a13c449736078405f8e687e608e6e6e13bd42c4cc0eb5ec8483814f0eb9ff541c847456b9407f116306",
+      "result": "not compared"
+    }
+  ]
+}

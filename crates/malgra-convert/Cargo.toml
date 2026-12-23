@@ -1,0 +1,10 @@
+[package]
+name = "malgra-convert"
+version = "0.1.0"
+edition = "2021"
+description = "Provider-agnostic OpenAI⇄Anthropic conversion primitives for malgra."
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+serde_json = "1"

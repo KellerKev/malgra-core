@@ -1,0 +1,57 @@
+{
+  "description": "OAA 1.3 additions to what a signer apart from the gateway refuses from its front (specs/15 §2, §3), on top of split-signer.json: a key's own statement of possession, the text of a tree checkpoint, the bytes a COSE signature is made over, and the key_committed record.",
+  "documents": {
+    "refuse": [
+      {
+        "field": "statement",
+        "body": {
+          "kind": "key_possession",
+          "record": {
+            "action": "key_rotated",
+            "agent_id": "operator",
+            "decision": "rotate",
+            "new_pubkey": "d950e18cfeb3f7177a34e70b1d929d55455e5cfb8de894cd2d32995138d99763",
+            "old_pubkey": "0f29a3d1c372085cdddbc8f817a7014fd15c130b1cb20bef9587a03c21634160",
+            "prev": "3b0cb13c8dc1ae0ce75df432a5d8d0ff22daaba3272fa9f4dcc6f67cbed808b1",
+            "prev_ts": 1767225620,
+            "result": "ok",
+            "seq": 5,
+            "tenant": null,
+            "ts": 1767225680
+          }
+        }
+      },
+      {
+        "field": "statement",
+        "body": {
+          "kind": "governance",
+          "new_pubkey": "d950e18cfeb3f7177a34e70b1d929d55455e5cfb8de894cd2d32995138d99763",
+          "ts": 1
+        }
+      },
+      {
+        "field": "attestation",
+        "body": {
+          "config_hash": "5d41402abc4b2a76b9719d911017c592ae7f0c1e8d6c8e4f1b2a3c4d5e6f7a8b",
+          "next_pubkey_sha256": "58c393adb92a2d7ce07733d385155be63518ba746f6f2f2729b0f56aaecd5360",
+          "ts": 1
+        }
+      }
+    ]
+  },
+  "messages": {
+    "refuse_hex": [
+      "676174657761792e6578616d706c652f67772d746573742d310a330a4d364c6e7a6e67757568657435496b2b76354c3578526a4849316a6275562b63354b4f765a465177642f773d0a",
+      "846a5369676e6174757265315875a4013203781c6170706c69636174696f6e2f6f61612d726563656970742b6a736f6e0458200f29a3d1c372085cdddbc8f817a7014fd15c130b1cb20bef9587a03c216341600fa2017819676174657761792e6578616d706c652f67772d746573742d310270613162326333643465356636303731384059014a7b226167656e74223a22636f646572222c22636f6e6669675f68617368223a2235643431343032616263346232613736623937313964393131303137633539326165376630633165386436633865346631623261336334643565366637613862222c22696e7374616e6365223a2267772d746573742d31222c226c65646765725f736571223a342c22706969223a22746f6b656e697a653b20726564616374696f6e733d323b206b696e64733d454d41494c2c50484f4e45222c22706f6c696379223a22616c6c6f77222c2270726f66696c65223a22676f7665726e6564222c22726571223a2261316232633364346535663630373138222c22726f757465223a2266726f6e74696572222c2273616e64626f78223a226e6f6e65222c2274656e616e74223a223432222c227473223a313736373232353630312c22766572223a22312e32322e30227d"
+    ],
+    "refuse_what": [
+      "the note text of a tree checkpoint (specs/16 §2)",
+      "a COSE Sig_structure over a receipt (specs/17 §2)"
+    ]
+  },
+  "records": {
+    "refuse": [
+      "key_committed"
+    ]
+  }
+}

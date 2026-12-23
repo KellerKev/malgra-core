@@ -1,0 +1,7 @@
+gateway.example/gw-test-1
+27
+MfptX1b2f+1gXCeMrhWz5Cy6B/cXGcUaIpv+40CDnvk=
+
+— gateway.example/gw-test-1 fPTTJfoS0hP5ClmchrN/3873FPRVjDgyeqbBpBJZkfpEFc3Q82+EdozIFKO01S4apMR9m09xoCbyTyDu1A9hovH/Fw4=
+— w1.example/witness sHdRgwAAAABqXWqglwgf9EeHxeTZyRROxFwPqZCo8Z/G2p6+wntPN9jPZB8CMz84eaBvug+BzOltEizcFiGxxBQf9B60fd3pIJwMAA==
+— w2.example/witness SLeyxAAAAABqXWqhI9opEKFk40cgBszFWHfRd7kgzzppvORMvLI9shQL26cyqYobhoMgn3GQaZL1WonpuCYvPwc6vf/bO/5X0k/qCQ==

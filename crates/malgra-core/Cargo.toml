@@ -1,0 +1,40 @@
+[package]
+name = "malgra-core"
+version = "0.5.0"
+edition = "2021"
+description = "Malgra Core: the open evidence kernel. Holds the signing key and the provider keys; keeps the ledger, signs postures, receipts and witness checkpoints, masks personal data and forwards to the model."
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+malgra-jcs = { path = "../malgra-jcs" }
+malgra-plugin-api = { path = "../malgra-plugin-api" }
+malgra-provider-openai = { path = "../providers/openai" }
+malgra-provider-anthropic = { path = "../providers/anthropic" }
+malgra-provider-ollama = { path = "../providers/ollama" }
+malgra-provider-litellm = { path = "../providers/litellm" }
+bytes = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = "0.10"
+hex = "0.4"
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+rand = "0.8"
+regex = "1"
+tokio = { version = "1", features = ["full"] }
+toml = "0.8"
+serde_ignored = "0.1"
+libc = "0.2"
+base64 = "0.22"
+jsonwebtoken = "9"
+futures = "0.3"
+axum = "0.7"
+reqwest = { version = "0.12", features = ["json", "stream", "rustls-tls", "gzip", "http2"], default-features = false }
+# [http] tls_cert/tls_key: HTTPS served by Core itself, with the ring provider reqwest already uses (no aws-lc)
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+hyper-util = { version = "0.1", features = ["server-auto", "server-graceful", "service", "tokio"] }
+
+[features]
+# Helpers for tests in crates that use Core (fixed-seed keys, vault inserts, the plain ledger check).
+test-util = []

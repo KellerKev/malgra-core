@@ -1,0 +1,12 @@
+{
+  "log": "gateway.example/gw-test-1",
+  "old": 18,
+  "new": 27,
+  "proof": [
+    "a4aba9d208959f133662e65f3fb43659552a6a03a0657edec1b59f889702910a",
+    "ebb23113f982c8ef938b52fba130fd1f1c1ecee56ea233f1915813108c7a43a6",
+    "84ca76d5b0d48d5fba2d240dfb45a34fe5143e41e36593af5c9bb5d9b130aebd",
+    "8b5bb92f07bc09cc26271abe8302e7e4662e4c0971e48817b2312ee86c8ad4eb",
+    "c32cd724d77dadc05721d5f0422b33f6bc5964c1bffcbb574afe787bfcb4751a"
+  ]
+}

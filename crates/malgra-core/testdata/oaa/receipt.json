@@ -1,0 +1,73 @@
+{
+  "description": "X-Malgra-Receipt vector (specs/03). Test-only key.",
+  "instance_pubkey": "0f29a3d1c372085cdddbc8f817a7014fd15c130b1cb20bef9587a03c21634160",
+  "body": {
+    "agent": "coder",
+    "config_hash": "5d41402abc4b2a76b9719d911017c592ae7f0c1e8d6c8e4f1b2a3c4d5e6f7a8b",
+    "instance": "gw-test-1",
+    "ledger_seq": 4,
+    "pii": "tokenize; redactions=2; kinds=EMAIL,PHONE",
+    "policy": "allow",
+    "profile": "governed",
+    "route": "frontier",
+    "sandbox": "none",
+    "tenant": "42",
+    "ts": 1767225601,
+    "ver": "1.22.0"
+  },
+  "canonical": "{\"agent\":\"coder\",\"config_hash\":\"5d41402abc4b2a76b9719d911017c592ae7f0c1e8d6c8e4f1b2a3c4d5e6f7a8b\",\"instance\":\"gw-test-1\",\"ledger_seq\":4,\"pii\":\"tokenize; redactions=2; kinds=EMAIL,PHONE\",\"policy\":\"allow\",\"profile\":\"governed\",\"route\":\"frontier\",\"sandbox\":\"none\",\"tenant\":\"42\",\"ts\":1767225601,\"ver\":\"1.22.0\"}",
+  "receipt": "v1.eyJhZ2VudCI6ImNvZGVyIiwiY29uZmlnX2hhc2giOiI1ZDQxNDAyYWJjNGIyYTc2Yjk3MTlkOTExMDE3YzU5MmFlN2YwYzFlOGQ2YzhlNGYxYjJhM2M0ZDVlNmY3YThiIiwiaW5zdGFuY2UiOiJndy10ZXN0LTEiLCJsZWRnZXJfc2VxIjo0LCJwaWkiOiJ0b2tlbml6ZTsgcmVkYWN0aW9ucz0yOyBraW5kcz1FTUFJTCxQSE9ORSIsInBvbGljeSI6ImFsbG93IiwicHJvZmlsZSI6ImdvdmVybmVkIiwicm91dGUiOiJmcm9udGllciIsInNhbmRib3giOiJub25lIiwidGVuYW50IjoiNDIiLCJ0cyI6MTc2NzIyNTYwMSwidmVyIjoiMS4yMi4wIn0.89d439010444373c3da487dbd039c19b9f900ed81d9884ad2098860707e5eb8390367725b982fe81446c299f33922489b3f15af6336b7d99ce225b8a480f330a",
+  "private_answer": {
+    "request": {
+      "messages": [
+        {
+          "content": "summarise the contract for client 4711",
+          "role": "user"
+        }
+      ],
+      "model": "frontier-1"
+    },
+    "body": {
+      "agent": "coder",
+      "config_hash": "5d41402abc4b2a76b9719d911017c592ae7f0c1e8d6c8e4f1b2a3c4d5e6f7a8b",
+      "instance": "gw-test-1",
+      "ledger_hash": "3b0cb13c8dc1ae0ce75df432a5d8d0ff22daaba3272fa9f4dcc6f67cbed808b1",
+      "ledger_seq": 4,
+      "model": "acme-llm-7b",
+      "pii": "none",
+      "policy": "allow",
+      "profile": "governed",
+      "req": "0f1e2d3c4b5a6978",
+      "request_sha256": "dce96db4a481ac3d3667b05611fd828a692257361773c3c23c617f315be8e081",
+      "route": "guard",
+      "sandbox": "none",
+      "tenant": "42",
+      "ts": 1767225602,
+      "ver": "1.55.0"
+    },
+    "canonical": "{\"agent\":\"coder\",\"config_hash\":\"5d41402abc4b2a76b9719d911017c592ae7f0c1e8d6c8e4f1b2a3c4d5e6f7a8b\",\"instance\":\"gw-test-1\",\"ledger_hash\":\"3b0cb13c8dc1ae0ce75df432a5d8d0ff22daaba3272fa9f4dcc6f67cbed808b1\",\"ledger_seq\":4,\"model\":\"acme-llm-7b\",\"pii\":\"none\",\"policy\":\"allow\",\"profile\":\"governed\",\"req\":\"0f1e2d3c4b5a6978\",\"request_sha256\":\"dce96db4a481ac3d3667b05611fd828a692257361773c3c23c617f315be8e081\",\"route\":\"guard\",\"sandbox\":\"none\",\"tenant\":\"42\",\"ts\":1767225602,\"ver\":\"1.55.0\"}",
+    "receipt": "v1.eyJhZ2VudCI6ImNvZGVyIiwiY29uZmlnX2hhc2giOiI1ZDQxNDAyYWJjNGIyYTc2Yjk3MTlkOTExMDE3YzU5MmFlN2YwYzFlOGQ2YzhlNGYxYjJhM2M0ZDVlNmY3YThiIiwiaW5zdGFuY2UiOiJndy10ZXN0LTEiLCJsZWRnZXJfaGFzaCI6IjNiMGNiMTNjOGRjMWFlMGNlNzVkZjQzMmE1ZDhkMGZmMjJkYWFiYTMyNzJmYTlmNGRjYzZmNjdjYmVkODA4YjEiLCJsZWRnZXJfc2VxIjo0LCJtb2RlbCI6ImFjbWUtbGxtLTdiIiwicGlpIjoibm9uZSIsInBvbGljeSI6ImFsbG93IiwicHJvZmlsZSI6ImdvdmVybmVkIiwicmVxIjoiMGYxZTJkM2M0YjVhNjk3OCIsInJlcXVlc3Rfc2hhMjU2IjoiZGNlOTZkYjRhNDgxYWMzZDM2NjdiMDU2MTFmZDgyOGE2OTIyNTczNjE3NzNjM2MyM2M2MTdmMzE1YmU4ZTA4MSIsInJvdXRlIjoiZ3VhcmQiLCJzYW5kYm94Ijoibm9uZSIsInRlbmFudCI6IjQyIiwidHMiOjE3NjcyMjU2MDIsInZlciI6IjEuNTUuMCJ9.38c527b8a7964f43d3d95f7b8767b98d73cbf2009d5f3cee2f25871dc751de342db0b9c16ca5e4a19c68106330cd59a89510645b2e10169ac3c8821d8c7a510e"
+  },
+  "not_scanned": {
+    "body": {
+      "agent": "coder",
+      "config_hash": "5d41402abc4b2a76b9719d911017c592ae7f0c1e8d6c8e4f1b2a3c4d5e6f7a8b",
+      "instance": "gw-test-1",
+      "ledger_hash": "3b0cb13c8dc1ae0ce75df432a5d8d0ff22daaba3272fa9f4dcc6f67cbed808b1",
+      "ledger_seq": 4,
+      "model": "whisper-1",
+      "pii": "not_scanned",
+      "policy": "allow",
+      "profile": "governed",
+      "req": "7c6b5a4938271605",
+      "request_sha256": null,
+      "route": "frontier",
+      "sandbox": "none",
+      "tenant": "42",
+      "ts": 1767225603,
+      "ver": "1.55.0"
+    },
+    "canonical": "{\"agent\":\"coder\",\"config_hash\":\"5d41402abc4b2a76b9719d911017c592ae7f0c1e8d6c8e4f1b2a3c4d5e6f7a8b\",\"instance\":\"gw-test-1\",\"ledger_hash\":\"3b0cb13c8dc1ae0ce75df432a5d8d0ff22daaba3272fa9f4dcc6f67cbed808b1\",\"ledger_seq\":4,\"model\":\"whisper-1\",\"pii\":\"not_scanned\",\"policy\":\"allow\",\"profile\":\"governed\",\"req\":\"7c6b5a4938271605\",\"request_sha256\":null,\"route\":\"frontier\",\"sandbox\":\"none\",\"tenant\":\"42\",\"ts\":1767225603,\"ver\":\"1.55.0\"}",
+    "receipt": "v1.eyJhZ2VudCI6ImNvZGVyIiwiY29uZmlnX2hhc2giOiI1ZDQxNDAyYWJjNGIyYTc2Yjk3MTlkOTExMDE3YzU5MmFlN2YwYzFlOGQ2YzhlNGYxYjJhM2M0ZDVlNmY3YThiIiwiaW5zdGFuY2UiOiJndy10ZXN0LTEiLCJsZWRnZXJfaGFzaCI6IjNiMGNiMTNjOGRjMWFlMGNlNzVkZjQzMmE1ZDhkMGZmMjJkYWFiYTMyNzJmYTlmNGRjYzZmNjdjYmVkODA4YjEiLCJsZWRnZXJfc2VxIjo0LCJtb2RlbCI6IndoaXNwZXItMSIsInBpaSI6Im5vdF9zY2FubmVkIiwicG9saWN5IjoiYWxsb3ciLCJwcm9maWxlIjoiZ292ZXJuZWQiLCJyZXEiOiI3YzZiNWE0OTM4MjcxNjA1IiwicmVxdWVzdF9zaGEyNTYiOm51bGwsInJvdXRlIjoiZnJvbnRpZXIiLCJzYW5kYm94Ijoibm9uZSIsInRlbmFudCI6IjQyIiwidHMiOjE3NjcyMjU2MDMsInZlciI6IjEuNTUuMCJ9.e6866c0eb3fd7dc250ac972c94a75f1bac774d5ff6d2b6e76242187298861e509c1a4800d80891919ff29502982683d00216b0f0c85a9bdb5ac83cf8c587d806"
+  }
+}

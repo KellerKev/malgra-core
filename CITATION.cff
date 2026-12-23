@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use or build on this work, please cite it as below."
+type: software
+title: "Malgra Core"
+abstract: "A small, open AI gateway that implements Open Agent Attestation: it authenticates callers, verifies agents' signed requests, masks personal data, applies policy rules, forwards requests to the model, keeps a signed, hash-chained ledger and signs a receipt for every answer, so its evidence can be checked offline and its code read and rebuilt."
+authors:
+  - family-names: Keller
+    given-names: Kevin
+    website: "https://kevinkeller.org"
+repository-code: "https://github.com/KellerKev/malgra-core"
+license: Apache-2.0
+version: "0.5.0"
+keywords:
+  - AI governance
+  - attestation
+  - Open Agent Attestation
+  - signed receipts
+  - reproducible builds
+  - data protection
+references:
+  - type: software
+    title: "Open Agent Attestation"
+    version: "1.5.0"
+    doi: "10.5281/zenodo.25572084"
+    repository-code: "https://github.com/KellerKev/OAA"
+    authors:
+      - family-names: Keller
+        given-names: Kevin

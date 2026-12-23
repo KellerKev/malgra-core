@@ -1,0 +1,107 @@
+{
+  "description": "What a signer apart from the gateway refuses from its front (specs/15 §2, §3): documents that would read as a receipt, a decision record or a witness document, messages without a known prefix (a record's 64-hex hash among them), and records only the signer writes. The `sign` lists are what it signs.",
+  "documents": {
+    "sign": [
+      {
+        "field": "attestation",
+        "body": {
+          "config_hash": "5d41402abc4b2a76b9719d911017c592ae7f0c1e8d6c8e4f1b2a3c4d5e6f7a8b",
+          "ledger": {
+            "next_seq": 5
+          },
+          "ts": 1
+        }
+      },
+      {
+        "field": "statement",
+        "body": {
+          "kind": "governance",
+          "ts": 1
+        }
+      }
+    ],
+    "refuse": [
+      {
+        "field": "receipt",
+        "body": {
+          "ts": 1
+        }
+      },
+      {
+        "field": "attestation",
+        "body": {
+          "policy": "allow",
+          "route": "frontier",
+          "ts": 1
+        }
+      },
+      {
+        "field": "statement",
+        "body": {
+          "request_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "ts": 1
+        }
+      },
+      {
+        "field": "statement",
+        "body": {
+          "hash": "5dbad4f3cdac4256c6b4c7a1faccac987c3033242860648dd0ec6dc64e9a051d",
+          "prev": "830a98b409ac848f64e228482dc8510ae020c0002de132decbdc2d0e675fd90c",
+          "seq": 2
+        }
+      },
+      {
+        "field": "statement",
+        "body": {
+          "kind": "checkpoint",
+          "log": "gateway.example/gw-test-1"
+        }
+      },
+      {
+        "field": "attestation",
+        "body": {
+          "kind": "governance",
+          "ts": 1
+        }
+      }
+    ]
+  },
+  "messages": {
+    "prefixes": [
+      "oaa-guard-request-v1\n",
+      "oaa-channel-2\n",
+      "oaa-channel-3\n",
+      "smcp-4 server\n",
+      "smcp-4 client\n"
+    ],
+    "sign_hex": [
+      "6f61612d67756172642d726571756573742d76310a616263",
+      "736d63702d34207365727665720a736d63702d340a6167656e74"
+    ],
+    "refuse_hex": [
+      "35646261643466336364616334323536633662346337613166616363616339383763333033333234323836303634386464306563366463363465396130353164",
+      "7b22736571223a327d",
+      "616e797468696e6720656c7365",
+      "736d63702d34206f746865720a616263"
+    ]
+  },
+  "records": {
+    "write": [
+      "gateway_started",
+      "gateway_stopped",
+      "config_changed",
+      "attestation_rejected"
+    ],
+    "refuse": [
+      "key_rotated",
+      "ledger_pruned",
+      "tenant_pruned",
+      "ledger_restored",
+      "ledger_recovered",
+      "witness_refused",
+      "inference_allowed",
+      "core_started",
+      "core_stopped"
+    ]
+  }
+}

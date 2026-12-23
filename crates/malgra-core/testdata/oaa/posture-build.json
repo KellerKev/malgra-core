@@ -1,0 +1,34 @@
+{
+  "description": "A posture attestation that names the signer's build and the front's (specs/02 §1, OAA 1.2). `binary_hex` is the binary `build.sha256` is of, `front_binary_hex` the one `front_build.sha256` is of. Test-only key.",
+  "binary_hex": "6f6161207465737420766563746f723a20746865207369676e657227732062696e617279",
+  "front_binary_hex": "6f6161207465737420766563746f723a207468652066726f6e7427732062696e617279",
+  "document": {
+    "attestation": {
+      "bind": "127.0.0.1",
+      "build": {
+        "commit": "1111111111111111111111111111111111111111",
+        "sha256": "5b854db537f716811da909a398a6d29a17515ebc19ae943034d624274e56591e",
+        "source": "https://example.org/signer.git"
+      },
+      "config_hash": "5d41402abc4b2a76b9719d911017c592ae7f0c1e8d6c8e4f1b2a3c4d5e6f7a8b",
+      "front_build": {
+        "commit": null,
+        "sha256": "0d537af7254be78e70a5d22275fd8e2c3d8bca6fd4e6c941d22bf8a57e001e99",
+        "source": null
+      },
+      "instance_id": "gw-test-1",
+      "ledger": {
+        "first_seq": 0,
+        "head_hash": "3b0cb13c8dc1ae0ce75df432a5d8d0ff22daaba3272fa9f4dcc6f67cbed808b1",
+        "next_seq": 5
+      },
+      "loopback": true,
+      "name": "test gateway",
+      "pubkey": "0f29a3d1c372085cdddbc8f817a7014fd15c130b1cb20bef9587a03c21634160",
+      "ts": 1767225630,
+      "version": "1.75.0"
+    },
+    "pubkey": "0f29a3d1c372085cdddbc8f817a7014fd15c130b1cb20bef9587a03c21634160",
+    "sig": "7667c89d33e399b16b76e719dcad2ec930877c7c2ed2776c51726e8616f513f9e5cccd8cee06c6ad5f575c1e793fc9076e886f3c3382c45f07ac4940b2601906"
+  }
+}

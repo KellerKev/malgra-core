@@ -1,0 +1,11 @@
+{
+  "log": "gateway.example/gw-test-1",
+  "seq": 0,
+  "size": 8,
+  "hash": "4fdcb257860b690b3cee793d0f8db8d1ab37564d9d113586c8f713745af1f275",
+  "proof": [
+    "2b375a1e326ed5d9e70749cf84db617084d6ac1ed182cd3afc85c349a5349020",
+    "0ff7411f1679323126987e4f2cb17703a6b1380e083aeba05670f614c19ed1fd",
+    "8df9fd139af352c0122101870be0c0b9557598dccc4ab2ca63831abbc83c9835"
+  ]
+}

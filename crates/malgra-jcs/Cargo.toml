@@ -1,0 +1,15 @@
+[package]
+name = "malgra-jcs"
+version = "0.1.0"
+edition = "2021"
+description = "Canonical JSON (RFC 8785, the JSON Canonicalization Scheme) for values that are hashed or signed"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+serde = "1"
+# float_roundtrip: without it serde_json reads a long float (17 significant digits, a large
+# exponent) up to one unit in the last place off, so the canonical form of a parsed value would
+# not be the one the sender hashed. Cargo unifies features, so every crate in a binary that links
+# this one parses floats exactly.
+serde_json = { version = "1", features = ["float_roundtrip"] }

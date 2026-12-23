@@ -1,0 +1,19 @@
+gateway.example/gw-test-1
+5
+zLGT/SyGNe0LY1WZDZhuWoBmg/LQxUgN3+LvBiVRagg=
+
+— gateway.example/gw-test-1 fPTTJawEPCDE7OkLwttsLzRb+HybxS/T7lObj+1Tf1i3plH6RceddSqZgxp5IOCiRIbAjzEQAIaYoiuTMYrvnPRtzAE=
+— w1.example/witness sHdRgwAAAABpVboO0RT9DU369krACZ8GGb3kRDXpx8w095pYALtOBtcE+xG2DiXuWU24IMQWvya0IhRY5mdHGokQO+7XfWokvozuBQ==
+
+gateway.example/gw-test-1
+5
+/evH60R62Nmt5eypuM706+ArHDAdUuw+mibLTcN03AM=
+
+— gateway.example/gw-test-1 fPTTJWkc/pYeXtGjCjdiHLPrT3d8KCxzqjAxNynFqh09nWcR8ku3y2R74S+dbXPgDOzXEWzA3N3CC56Pu5MzcqY1JA4=
+
+gateway.example/gw-test-1
+10
+gq4/Dro4MdjjJqZI5sq5FpPLcsZ6ayYlhuB7EXMc7MY=
+
+— gateway.example/gw-test-1 yG58S+r+HIvfj7HRHskcCVhBSMa42AlORFUIDGmMhTvcXNn42vLRmf2jl2eRMLqZeSVwtIiAmYojrB2XHxVukaMd5Qc=
+— w1.example/witness sHdRgwAAAABpVbs6ZMPwJsdsP6Y3XjLXWXTbdgxCbYMOBz+h0+c79g1VDPInk5wovTa69at7Sz+igujq5DtNTyzE7rP+YDZZ5gXwBQ==

@@ -1,0 +1,43 @@
+{
+  "description": "Posture attestation vector (specs/02). Test-only key.",
+  "document": {
+    "attestation": {
+      "audit": {
+        "clock_synced": true,
+        "enabled": true,
+        "fsync": true,
+        "on_failure": "serve",
+        "prune": true,
+        "retention_days": 400,
+        "retention_hold": false,
+        "time_source": "ntp: pool.ntp.org"
+      },
+      "bind": "127.0.0.1",
+      "config_hash": "5d41402abc4b2a76b9719d911017c592ae7f0c1e8d6c8e4f1b2a3c4d5e6f7a8b",
+      "instance_id": "gw-test-1",
+      "ledger": {
+        "first_seq": 0,
+        "head_hash": "3b0cb13c8dc1ae0ce75df432a5d8d0ff22daaba3272fa9f4dcc6f67cbed808b1",
+        "next_seq": 5
+      },
+      "loopback": true,
+      "name": "test gateway",
+      "pubkey": "0f29a3d1c372085cdddbc8f817a7014fd15c130b1cb20bef9587a03c21634160",
+      "subsystems": {
+        "pii": {
+          "action": "tokenize",
+          "enabled": true
+        },
+        "policy": {
+          "action": "block",
+          "enabled": true,
+          "rule_count": 3
+        }
+      },
+      "ts": 1767225630,
+      "version": "1.22.0"
+    },
+    "pubkey": "0f29a3d1c372085cdddbc8f817a7014fd15c130b1cb20bef9587a03c21634160",
+    "sig": "40dc73739a5fb0400852fca272edc531655682deadd76b8c5b497f381bb8bb71cb833516a3aa543e4922ae9e65f38e068f55918793a6893ef3fb7cda42a50809"
+  }
+}

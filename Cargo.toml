@@ -1,0 +1,18 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/malgra-core",
+    "crates/malgra-jcs",
+    "crates/malgra-plugin-api",
+    "crates/malgra-convert",
+    "crates/providers/openai",
+    "crates/providers/anthropic",
+    "crates/providers/ollama",
+    "crates/providers/litellm",
+]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

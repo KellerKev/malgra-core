@@ -1,0 +1,30 @@
+{
+  "current": "daa96763fc863f701c30ff94e760d4bf8935549f08e7523b604773ae51d144a9",
+  "rotations": [
+    {
+      "agent_id": "operator",
+      "caller": null,
+      "decision": "rotate",
+      "detail": null,
+      "handle": null,
+      "on_behalf_of": null,
+      "profile": null,
+      "purpose": null,
+      "req": null,
+      "result": "ok",
+      "role": null,
+      "target": null,
+      "tenant": null,
+      "old_pubkey": "22705da9c1fcbdbc5875d2fc1b4af45a9d8c6fecb2bea40a810c50b8ee0f9ea9",
+      "new_pubkey": "daa96763fc863f701c30ff94e760d4bf8935549f08e7523b604773ae51d144a9",
+      "ts": 1767225970,
+      "action": "key_rotated",
+      "seq": 6,
+      "prev": "b54f06c466500ad99aa2430a570a8408620c2878e4a4d35a4bef7cc1d56cefe4",
+      "prev_ts": 1767225900,
+      "possession": "632be7b9477afc5d203631beff40907244decca9290fbf1ac9aeda18d6691da3ece5eb435928e6505354dc12a878249ca5b69a41f204114561a0c3e6c9370406",
+      "hash": "a23cbf1d561226f758d38318b726959037be65eb823d8916a1a99d4f3f949476",
+      "sig": "bd701633eb308a78cabc65d903b389cc0393c88da2ec0c9d5b3a71f8c17aaa9b05ca22ef67cb0b3e2693bda99b9b5cfbb29434ba089794cd7af4b74a6571c60a"
+    }
+  ]
+}

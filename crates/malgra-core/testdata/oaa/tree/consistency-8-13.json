@@ -1,0 +1,8 @@
+{
+  "log": "gateway.example/gw-test-1",
+  "old": 8,
+  "new": 13,
+  "proof": [
+    "d7eb75dc232c633c03172dcbd6b90e423a4cfd07f740cf1ed67476b350c95dde"
+  ]
+}

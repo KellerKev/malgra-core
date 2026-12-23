@@ -1,0 +1,42 @@
+# cargo-deny: dependency licences and security advisories. Run: cargo deny check
+[advisories]
+version = 2
+yanked = "deny"
+ignore = [
+    # curve25519-dalek 4.1.3 (under ed25519-dalek, the instance key's signatures): the bug is in the
+    # AVX-512 backend, which 4.x selects only when built with a nightly compiler. Core is built with
+    # stable Rust (rust-toolchain.toml; the reproducible build pins the image), so the backend is
+    # not in the binary. The fix is curve25519-dalek 5.1, which needs ed25519-dalek 3.
+    { id = "RUSTSEC-2026-0620", reason = "AVX-512 backend only, never built: stable toolchain" },
+]
+
+[licenses]
+version = 2
+# Only permissive licences in the dependency tree.
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+    "Unicode-DFS-2016",
+    "CC0-1.0",
+    "MPL-2.0",
+    "CDLA-Permissive-2.0",   # webpki-roots (Mozilla CA root data bundled via rustls)
+]
+confidence-threshold = 0.9
+
+# This workspace's own crates are not published (publish = false); all are Apache-2.0.
+[licenses.private]
+ignore = true
+
+[bans]
+multiple-versions = "warn"
+wildcards = "allow"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

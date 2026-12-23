@@ -1,0 +1,61 @@
+{
+  "description": "Request attestation vector (specs/04): a body with non-ASCII text, an escaped quote and floats; its canonical form (RFC 8785); its prompt_sha256; the claims; an RS256 token. Test-only key pair. The token's iat and exp lie in the past: verify it with a fixed clock.",
+  "body": {
+    "model": "claude-sonnet-5",
+    "stream": true,
+    "temperature": 0.7,
+    "top_p": 1.0,
+    "max_tokens": 8192,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are wolfgang. Zürich ünïcode 日本語 🚀"
+      },
+      {
+        "role": "user",
+        "content": "quote \" backslash \\ newline \n tab \t end"
+      },
+      {
+        "role": "assistant",
+        "content": null
+      }
+    ],
+    "tools": [],
+    "metadata": {
+      "b": 2,
+      "a": 1,
+      "nested": {
+        "z": [
+          3,
+          2,
+          1
+        ],
+        "y": false
+      }
+    }
+  },
+  "canonical": "{\"max_tokens\":8192,\"messages\":[{\"content\":\"You are wolfgang. Zürich ünïcode 日本語 🚀\",\"role\":\"system\"},{\"content\":\"quote \\\" backslash \\\\ newline \\n tab \\t end\",\"role\":\"user\"},{\"content\":null,\"role\":\"assistant\"}],\"metadata\":{\"a\":1,\"b\":2,\"nested\":{\"y\":false,\"z\":[3,2,1]}},\"model\":\"claude-sonnet-5\",\"stream\":true,\"temperature\":0.7,\"tools\":[],\"top_p\":1}",
+  "prompt_sha256": "ce37b38455b683aa6cc52d5167b6f6a0beb3cb777702290a7d4d698f19e1221c",
+  "claims": {
+    "sub": "vector-agent",
+    "iat": 1750000000,
+    "exp": 1750000120,
+    "jti": "vector-jti-0001",
+    "aud": "malgra.test",
+    "prompt_sha256": "ce37b38455b683aa6cc52d5167b6f6a0beb3cb777702290a7d4d698f19e1221c",
+    "spans": [],
+    "checks": [
+      {
+        "name": "content-guard",
+        "version": "none-0",
+        "verdict": "allow",
+        "score": 0.0
+      }
+    ],
+    "mcp": [],
+    "env": {}
+  },
+  "attestation_jwt": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ2ZWN0b3ItYWdlbnQiLCJpYXQiOjE3NTAwMDAwMDAsImV4cCI6MTc1MDAwMDEyMCwianRpIjoidmVjdG9yLWp0aS0wMDAxIiwiYXVkIjoibWFsZ3JhLnRlc3QiLCJwcm9tcHRfc2hhMjU2IjoiY2UzN2IzODQ1NWI2ODNhYTZjYzUyZDUxNjdiNmY2YTBiZWIzY2I3Nzc3MDIyOTBhN2Q0ZDY5OGYxOWUxMjIxYyIsInNwYW5zIjpbXSwiY2hlY2tzIjpbeyJuYW1lIjoiY29udGVudC1ndWFyZCIsInZlcnNpb24iOiJub25lLTAiLCJ2ZXJkaWN0IjoiYWxsb3ciLCJzY29yZSI6MC4wfV0sIm1jcCI6W10sImVudiI6e319.IEk0PYHEw1y0S0OD87e_8FmWZPZ4oquw5V5UlX9dmYSWhqBrf8zTiAtHyU49gtHztF3drS-vRkV2FvWaxsc8asgU7m4XBlilea9KM11zdY0Ziu04npSQyp0QYIiKmNQllRT4pImgrL_db94RKcOWoDf_X7ZOCUVyTo4u_LzeA00UZlnhoYTmCtHx042wlxPjVwPHJexirBETA9eJGVthwlY_Wf-MRYez-c_jLasVcPi0qw9I_3QQVieMJj29WHtWTtertkFE5H4PsYuQyEZzPJNswwPqJkVqtLX72HFMYJdzZNldYkm_SRvvKDr6yXLl8KHFVoI9kIlfCX2xcKU8QQ",
+  "rsa_private_key_pem": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCJdRfBW4ez8M2w\nH+AKylDuUVcqRFSRRMl0km4h2fLWi5c2NvmoQvxrA39JHGSZKbf6qi5bO6jAwSOs\nxUK1UZnBLt/6wEWyh/JO2ykxqFtrUZLhQEUmjU9yUuSjfB7CWp/93e2dT1NaTTWu\nHP5Q8aG7AueoutwprAimY1eOzBeakCMwtVytQe7ttPiCA/SMtRCCZ8A2hsIK5CAi\nMLhsbP+/au5lN8Crgoa0edvjcgmtR1cV1wSDYup64+DT2arAKw/wqNn9//tfEU8D\nhrbq1bydP8zEFoWSmtaqZM0YnsJ7GN+akDZJ5TM+gZ2FYOhr3J7VgAoa/YGRzorN\neFFBvjtvAgMBAAECggEAC6asK8yJVRw9IwegoumBMKIeZEvEa0fMV6Aty5rAtaTB\nXWwNf1CmOp/iQx0v/beGi62vHjaRWD1Gu9dAj0PqZ3CEtalkfvx88mgrNrVRgmg4\nrfUXp2vk5wjVrnHP3aN22jrccDAQHaBbw3VbrRq+Ha7iWe/0x2d4mDnlawormgMr\n2dfa7lIqfdM/bV6JImTTsisKoh/ZTtiml2F5n4ad1pEZvPQ6jACXPOjkSsX/+GSv\nIMlKYqdFVdor0D2CWQfeDQw5PR0OAYC6jOXeGCDeE5emK+h0lvVEKbDBoel04kZw\nVsOfJJzkTTuKy9WTEsk8MMxG/84SD6bSm9B1k2NXYQKBgQC/UdnmmrkD704E2uog\n0Qr40oUW/+emtiDoYm1pi/6g71+zbICUSo0kJpE1galE/s15TSH4x6TyTAFH8OFR\nqPQCMe/ZZ7dn0Jkfe2/KdEi60s71/Mn4q8ZOz3povBsE7zu1JfIcvcnMuNIfsJLV\n4k8xKFHMphcdBMvoT+mHng9zcQKBgQC37Z4t2YYRwFaUgXOTofN0gG4rEngNnKgN\nw7kfjDk30Q+AjonBxj8EYWKUm9ZgA7+dSjtUFrqbFikTc+Quk2c1VenihjuHaRtq\nNupQa7kCI2WPIymv/8TDoP2vxWYp24eDKLfRvJYgssNx4MUXFURLEL92RnGHQ+zq\nuMX6omVs3wKBgQCxPLmZqZJms8XaN5eYSTBZ7GUBNpc62RTJU426rsd3/enxhT3k\not/4MoZpRDI0ybw+eJdVKlaDZKf3Jo8GIHfUpMBm7m95DEUeZjLdIjbSZEL4nXPa\nG//9uLXU2xZIzvvISFvwBl4xerKmSuTsodftWUXWSbO13WCtWYKlcWcs8QKBgQCV\nWX13/YnAIE4tiHAxEPB/SUor73NMmkhb5PINi+9qQ3gzC4sQrcm95NYHlgMdM+4D\n6qMCRPKBvBzejtxadZb42CpypkzwR4jbVnwtkUtJUTTGZecT4rwDnlZgxAmRM5F2\nDzo0NM4y/vV1Iu7nL32k9pSBlfHZxG48qo0YV4XEQQKBgBb1I4M0sW+20vq8xERd\nNmWLHDjI71kRTkkLIUEc89a4siT/7LtZQ48PL5XSCtiV8k+PDIes6l4j6eVAkhJo\naewP1WFLnhb3ZM5FQmi5NHkE1bRfAAnOg0usAkjb5KrQobahfdU9fU3HN8KTU4ED\nbTwhqIab+7KBgGYoGYJ2hTzZ\n-----END PRIVATE KEY-----\n",
+  "rsa_public_key_pem": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAiXUXwVuHs/DNsB/gCspQ\n7lFXKkRUkUTJdJJuIdny1ouXNjb5qEL8awN/SRxkmSm3+qouWzuowMEjrMVCtVGZ\nwS7f+sBFsofyTtspMahba1GS4UBFJo1PclLko3wewlqf/d3tnU9TWk01rhz+UPGh\nuwLnqLrcKawIpmNXjswXmpAjMLVcrUHu7bT4ggP0jLUQgmfANobCCuQgIjC4bGz/\nv2ruZTfAq4KGtHnb43IJrUdXFdcEg2LqeuPg09mqwCsP8KjZ/f/7XxFPA4a26tW8\nnT/MxBaFkprWqmTNGJ7CexjfmpA2SeUzPoGdhWDoa9ye1YAKGv2Bkc6KzXhRQb47\nbwIDAQAB\n-----END PUBLIC KEY-----\n"
+}

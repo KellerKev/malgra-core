@@ -1,0 +1,14 @@
+[package]
+name = "malgra-provider-openai"
+version = "0.1.0"
+edition = "2021"
+description = "OpenAI (and OpenAI-compatible) inference provider for malgra."
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+malgra-plugin-api = { path = "../../malgra-plugin-api" }
+malgra-convert = { path = "../../malgra-convert" }
+serde_json = "1"
+bytes = "1"
+async-trait = "0.1"

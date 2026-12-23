@@ -1,0 +1,5 @@
+# The toolchain releases are built with (see docs/REPRODUCIBLE_BUILDS.md). The build container
+# (scripts/reproducible-build.sh) has exactly this version; a rustup-managed checkout uses it too.
+[toolchain]
+channel = "1.98.1"
+profile = "minimal"

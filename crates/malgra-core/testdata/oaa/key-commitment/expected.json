@@ -1,0 +1,164 @@
+{
+  "description": "Keys committed in advance, possession, and a reported compromise (specs/01 §7.4, §7.5, OAA 1.3). Test-only keys; never edit these files.",
+  "keys": {
+    "first": "22705da9c1fcbdbc5875d2fc1b4af45a9d8c6fecb2bea40a810c50b8ee0f9ea9",
+    "second": "4c8d0ca3cba3fb90f28432ca4347de853928a8ba24f1a1a08f09c954b921cc75",
+    "third": "982f6026a6af56239f975608911f4c78e0670e6c76ec2d7d38cc1cf9be071f85",
+    "fourth": "4e2647cc746665c3114f9560f8dca02bd4cb4d9d11769fb04bd40efda2b6a033",
+    "stranger": "daa96763fc863f701c30ff94e760d4bf8935549f08e7523b604773ae51d144a9"
+  },
+  "commitment_of_fourth": "fe6e06064934617907978419a229ca48730177ebb4135d402b526b3e7f2f0918",
+  "ledger_cases": {
+    "ledger.jsonl pinned first": {
+      "pin": "first",
+      "ok": true,
+      "entries": 13,
+      "keys": 3,
+      "commitment": "fe6e06064934617907978419a229ca48730177ebb4135d402b526b3e7f2f0918"
+    },
+    "ledger.jsonl pinned third": {
+      "pin": "third",
+      "ok": true,
+      "entries": 13,
+      "keys": 3
+    },
+    "rotation-to-another-key.jsonl": {
+      "pin": "first",
+      "ok": false,
+      "error": "another key than the one committed"
+    },
+    "no-possession.jsonl": {
+      "pin": "first",
+      "ok": false,
+      "error": "without the new key's own signature"
+    },
+    "bad-possession.jsonl": {
+      "pin": "first",
+      "ok": false,
+      "error": "possession invalid"
+    },
+    "second-commitment.jsonl": {
+      "pin": "first",
+      "ok": false,
+      "error": "second, different commitment"
+    },
+    "same-commitment-twice.jsonl": {
+      "pin": "first",
+      "ok": true,
+      "entries": 8,
+      "keys": 2
+    },
+    "chain-left.jsonl": {
+      "pin": "first",
+      "ok": false,
+      "error": "another key than the one committed"
+    },
+    "no-next-commitment.jsonl": {
+      "pin": "first",
+      "ok": true,
+      "entries": 9,
+      "keys": 2,
+      "note": "under no commitment"
+    },
+    "compromise.jsonl": {
+      "pin": "first",
+      "ok": true,
+      "entries": 13,
+      "keys": 2,
+      "not_vouched": [
+        [
+          7,
+          9,
+          10
+        ]
+      ],
+      "note": "reported compromised"
+    },
+    "compromise-uncommitted.jsonl": {
+      "pin": "first",
+      "ok": true,
+      "entries": 9,
+      "keys": 2,
+      "not_vouched": [],
+      "note": "proves nothing"
+    },
+    "compromise-late-commitment.jsonl": {
+      "pin": "first",
+      "ok": true,
+      "entries": 10,
+      "keys": 2,
+      "not_vouched": [],
+      "note": "was made after that"
+    },
+    "pruned-commitment.jsonl": {
+      "pin": "first",
+      "ok": false,
+      "error": "another key than the one committed"
+    },
+    "pruned-commitment-dropped.jsonl, commitment not pinned": {
+      "file": "pruned-commitment-dropped.jsonl",
+      "pin": "first",
+      "ok": true,
+      "entries": 9,
+      "keys": 2
+    },
+    "pruned-commitment-dropped.jsonl, pinned from the operator's document": {
+      "file": "pruned-commitment-dropped.jsonl",
+      "pin": "first",
+      "rotations": "operator-keys-first.json",
+      "ok": false,
+      "error": "another key than the one committed"
+    }
+  },
+  "receipts": {
+    "compromise.jsonl": {
+      "vouched": "v1.eyJhZ2VudCI6ImNvZGVyIiwiY29uZmlnX2hhc2giOiI1ZDQxNDAyYWJjNGIyYTc2Yjk3MTlkOTExMDE3YzU5MmFlN2YwYzFlOGQ2YzhlNGYxYjJhM2M0ZDVlNmY3YThiIiwiaW5zdGFuY2UiOiJndy10ZXN0LTEiLCJsZWRnZXJfaGFzaCI6IjQ1YWYzNWM3NjhiNzQ4MGQ3NjJkODc3ZjgyODk3OTU0NjhiY2I1Y2FmMTcxYThhNWEyNWUzMWExMTQ4ZGI2NjMiLCJsZWRnZXJfc2VxIjo0LCJwaWkiOiJub25lIiwicG9saWN5IjoiYWxsb3ciLCJyZXEiOiJiMDAwMDAwMDAwMDAwMDA0Iiwicm91dGUiOiJmcm9udGllciIsInNhbmRib3giOiJub25lIiwidHMiOjE3NjcyMjU4NDAsInZlciI6IjEuODAuMCJ9.90690444ed68df9b7c5b28a96e30bc45c2b49aefeca2177142f5f9e33428a907a50790a9d7fdebdf1c996978a325a2b03e87b2db17c8d2f842dffe6f0bbc2b0d",
+      "not_vouched": "v1.eyJhZ2VudCI6ImNvZGVyIiwiY29uZmlnX2hhc2giOiI1ZDQxNDAyYWJjNGIyYTc2Yjk3MTlkOTExMDE3YzU5MmFlN2YwYzFlOGQ2YzhlNGYxYjJhM2M0ZDVlNmY3YThiIiwiaW5zdGFuY2UiOiJndy10ZXN0LTEiLCJsZWRnZXJfaGFzaCI6IjFhZWNhYTc0NmRmMGJmZTU3MDQzNGZjYjI1MTBiNDI0MDJjYjY2NzhmMDY2YmJmMzcxM2M1ZDRlNGZhMTQxNWIiLCJsZWRnZXJfc2VxIjo4LCJwaWkiOiJub25lIiwicG9saWN5IjoiYWxsb3ciLCJyZXEiOiJhMDAwMDAwMDAwMDAwMDA4Iiwicm91dGUiOiJmcm9udGllciIsInNhbmRib3giOiJub25lIiwidHMiOjE3NjcyMjYwODAsInZlciI6IjEuODAuMCJ9.0efd0c22800c2f0d8f51b8141dcc3ddd9a2e0af8ac84273b31dad0081ed93a2329a4213bc1c0907b7598f5dbfdd2e61c1dbc2c67a86b82e99b2e03409861a60d"
+    }
+  },
+  "records": {
+    "instance-keys.json": {
+      "pin": "first",
+      "records": [
+        "instance-keys.json"
+      ],
+      "ok": true,
+      "keys": 3
+    },
+    "the thief's document, commitment not pinned": {
+      "pin": "first",
+      "records": [
+        "thief-instance-keys.json"
+      ],
+      "ok": true,
+      "keys": 2
+    },
+    "the thief's document, commitment pinned from the operator's": {
+      "pin": "first",
+      "records": [
+        "thief-instance-keys.json",
+        "operator-keys-first.json"
+      ],
+      "ok": false,
+      "error": "another key than the one committed"
+    },
+    "a rotation signed again by the retired key": {
+      "pin": "first",
+      "records": [
+        "resigned-rotation.json"
+      ],
+      "ok": false,
+      "error": "possession invalid"
+    }
+  },
+  "operator": {
+    "operator-keys.json + instance-keys.json": {
+      "ok": true,
+      "commitment": "fe6e06064934617907978419a229ca48730177ebb4135d402b526b3e7f2f0918"
+    },
+    "operator-keys-other-next.json + instance-keys.json": {
+      "ok": false,
+      "error": "not the one its document commits to"
+    }
+  }
+}
