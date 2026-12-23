@@ -10,6 +10,15 @@ authors:
 repository-code: "https://github.com/KellerKev/malgra-core"
 license: Apache-2.0
 version: "0.5.0"
+date-released: "2026-12-23"
+doi: "10.5281/zenodo.25576943"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25576943"
+    description: "All versions (concept DOI): always resolves to the latest version"
+  - type: doi
+    value: "10.5281/zenodo.25578016"
+    description: "Version 0.5.0"
 keywords:
   - AI governance
   - attestation

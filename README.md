@@ -13,6 +13,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-blue" alt="Licence: Apache-2.0"></a>
   <a href="https://github.com/KellerKev/OAA"><img src="https://img.shields.io/badge/Open%20Agent%20Attestation-1.5-14b8a6" alt="Open Agent Attestation 1.5"></a>
   <a href="docs/REPRODUCIBLE_BUILDS.md"><img src="https://img.shields.io/badge/builds-reproducible-6366f1" alt="Reproducible builds"></a>
+  <a href="https://doi.org/10.5281/zenodo.25576943"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25576943.svg" alt="DOI 10.5281/zenodo.25576943"></a>
 </p>
 
 <p align="center">
@@ -423,6 +424,9 @@ is on.
 
 Copyright 2026 [Kevin Keller](https://kevinkeller.org). Licensed under the
 [Apache License, Version 2.0](LICENSE).
+
+To cite Malgra Core, use the concept DOI [10.5281/zenodo.25576943](https://doi.org/10.5281/zenodo.25576943),
+which always resolves to the latest version, or the DOI of one release, which `CITATION.cff` lists.
 
 Report security problems privately as described in [SECURITY.md](SECURITY.md). Other enquiries:
 [kevinkeller.org/contact](https://kevinkeller.org/contact/).
